@@ -230,4 +230,11 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except KeyboardInterrupt:
+        sys.exit(130)
+    except Exception as e:                          # noqa: BLE001 — Tsenta / network / file errors: one clear line
+        if type(e).__name__ in ("TsentaError", "KeyError", "FileNotFoundError", "ConnectionError"):
+            sys.exit(f"error: {e}")
+        raise
