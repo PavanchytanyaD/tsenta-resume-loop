@@ -1,0 +1,256 @@
+\documentclass[10pt, letterpaper]{article}
+
+% Packages:
+\usepackage[
+    ignoreheadfoot,
+    top=0.5 cm,
+    bottom=0.5 cm,
+    left=0.7 cm,
+    right=0.7 cm,
+    footskip=0.5 cm,
+]{geometry}
+\usepackage{titlesec}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage[dvipsnames]{xcolor}
+\definecolor{primaryColor}{RGB}{0, 79, 144}
+\usepackage{enumitem}
+\usepackage{fontawesome5}
+\usepackage{amsmath}
+\usepackage[
+    pdftitle={Alex Example's CV},
+    pdfauthor={Alex Example},
+    pdfcreator={LaTeX with RenderCV},
+    colorlinks=true,
+    urlcolor=primaryColor
+]{hyperref}
+\usepackage[pscoord]{eso-pic}
+\usepackage{calc}
+\usepackage{bookmark}
+\usepackage{lastpage}
+\usepackage{changepage}
+\usepackage{paracol}
+\usepackage{ifthen}
+\usepackage{needspace}
+\usepackage{iftex}
+\usepackage{etoolbox}
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+
+\ifPDFTeX
+    \input{glyphtounicode}
+    \pdfgentounicode=1
+    \usepackage[utf8]{inputenc}
+    \usepackage{lmodern}
+\fi
+
+\AtBeginEnvironment{adjustwidth}{\partopsep0pt}
+\pagestyle{empty}
+\setcounter{secnumdepth}{0}
+\setlength{\parindent}{0pt}
+\setlength{\topskip}{0pt}
+\setlength{\columnsep}{0.15cm}
+\makeatletter
+\let\ps@customFooterStyle\ps@plain
+\patchcmd{\ps@customFooterStyle}{\thepage}{}{}{}
+\makeatother
+\pagestyle{customFooterStyle}
+
+\titleformat{\section}{\needspace{4\baselineskip}\bfseries\large}{}{0pt}{}[\vspace{1pt}\titlerule]
+
+\titlespacing{\section}{
+    -1pt
+}{
+    0.28 cm
+}{
+    0.14 cm
+}
+
+\renewcommand\labelitemi{$\bullet$}
+\newenvironment{highlights}{
+    \begin{itemize}[
+        topsep=0.08 cm,
+        parsep=0.04 cm,
+        partopsep=0pt,
+        itemsep=0.06 cm,
+        leftmargin=0.4 cm + 10pt
+    ]
+}{
+    \end{itemize}
+}
+
+\newenvironment{highlightsforbulletentries}{
+    \begin{itemize}[
+        topsep=0.10 cm,
+        parsep=0.10 cm,
+        partopsep=0pt,
+        itemsep=0.04 cm,
+        leftmargin=10pt
+    ]
+}{
+    \end{itemize}
+}
+
+\newenvironment{onecolentry}{
+    \begin{adjustwidth}{
+        0.2 cm + 0.00001 cm
+    }{
+        0.2 cm + 0.00001 cm
+    }
+}{
+    \end{adjustwidth}
+}
+
+\newenvironment{twocolentry}[2][]{
+    \onecolentry
+    \def\secondColumn{#2}
+    \setcolumnwidth{\fill, 4.5 cm}
+    \begin{paracol}{2}
+}{
+    \switchcolumn \raggedleft \secondColumn
+    \end{paracol}
+    \endonecolentry
+}
+
+\newenvironment{header}{
+    \setlength{\topsep}{0pt}\par\kern\topsep\centering\linespread{1.25}
+}{
+    \par\kern\topsep
+}
+
+\newcommand{\placelastupdatedtext}{%
+  \AddToShipoutPictureFG*{%
+    \put(
+        \LenToUnit{\paperwidth-2 cm-0.2 cm+0.05cm},
+        \LenToUnit{\paperheight-1.0 cm}
+    ){\vtop{{\null}\makebox[0pt][c]{}}}
+  }%
+}%
+
+\let\hrefWithoutArrow\href
+\renewcommand{\href}[2]{\hrefWithoutArrow{#1}{#2}}
+
+% Client sub-heading inside one job (consulting work for several companies)
+\newcommand{\client}[2]{%
+    \vspace{0.06 cm}%
+    \begin{onecolentry}%
+        \textbf{\textit{#1}} \textbar{} \textit{#2}%
+    \end{onecolentry}%
+}
+
+\newcommand{\inv}[1]{\textcolor{red}{#1}}
+
+\begin{document}
+\linespread{1.25}\selectfont
+    \newcommand{\AND}{\unskip
+        \cleaders\copy\ANDbox\hskip\wd\ANDbox
+        \ignorespaces
+    }
+    \newsavebox\ANDbox
+    \sbox\ANDbox{}
+
+    \placelastupdatedtext
+    \begin{header}
+        \textbf{\fontsize{20 pt}{18 pt}\selectfont Alex Example}
+
+        \vspace{0.1 cm}
+
+        \normalsize
+        Springfield, USA \textbar{} (555) 010-0000 \textbar{} \hrefWithoutArrow{mailto:alex@example.com}{alex@example.com}
+
+        {\small \hrefWithoutArrow{https://www.linkedin.com/in/alex-example}{linkedin.com/in/alex-example} \textbar{}
+        \hrefWithoutArrow{https://github.com/alex-example}{github.com/alex-example}}
+    \end{header}
+
+    \vspace{0.12 cm}
+
+    \section{EDUCATION}
+
+    \begin{twocolentry}{
+        \textit{Sep 2024 – May 2026}}
+        \textbf{Example State University}
+
+        \textit{Master of Science in Data Science} \textbar{} GPA: 3.9/4.0
+    \end{twocolentry}
+
+    \vspace{0.08 cm}
+    \begin{onecolentry}
+        \begin{highlights}
+            \item \textbf{Coursework:} Machine Learning, Statistical Inference, Data Mining, Databases, Algorithms
+        \end{highlights}
+    \end{onecolentry}
+
+    \vspace{0.10 cm}
+    \begin{twocolentry}{
+        \textit{2018 – 2022}}
+        \textbf{Sample Institute of Technology}
+
+        \textit{Bachelor of Science in Computer Science} \textbar{} GPA: 3.7/4.0
+    \end{twocolentry}
+
+    \vspace{0.06 cm}
+
+    \section{SKILLS}
+
+    \begin{onecolentry}
+        \makebox[4.3cm][l]{\textbf{Programming:}} Python (Pandas, NumPy), SQL, R, Bash, Git
+    \end{onecolentry}
+    \vspace{0.06 cm}
+    \begin{onecolentry}
+        \makebox[4.3cm][l]{\textbf{ML Libraries:}} Scikit-learn, PyTorch, XGBoost, Hugging Face
+    \end{onecolentry}
+    \vspace{0.06 cm}
+    \begin{onecolentry}
+        \makebox[4.3cm][l]{\textbf{Data \& Cloud:}} AWS (S3, Lambda), Airflow, Docker, PostgreSQL, Tableau
+    \end{onecolentry}
+
+    \vspace{0.06 cm}
+
+    \section{EXPERIENCE}
+
+    \begin{twocolentry}{
+        \textit{Jun 2025 – Present}}
+        \textbf{Data Science Intern} \textbar{} \textit{Example Retail Co.}
+    \end{twocolentry}
+
+    \vspace{0.06 cm}
+    \begin{onecolentry}
+        \begin{highlights}
+            \item Built a gradient-boosted demand forecasting model for 400 stores, cutting stockouts by 12\% in the pilot region
+            \item Automated weekly sales dashboards in Tableau from Airflow pipelines, replacing a manual spreadsheet process
+        \end{highlights}
+    \end{onecolentry}
+
+    \vspace{0.12 cm}
+    \begin{twocolentry}{
+        \textit{Jul 2022 – Aug 2024}}
+        \textbf{Data Analyst} \textbar{} \textit{Sample Logistics Inc.}
+    \end{twocolentry}
+
+    \client{Sample Freight}{Route Planning}
+    \begin{onecolentry}
+        \begin{highlights}
+            \item Developed a delivery-time prediction model with XGBoost, improving on-time estimates by 18\% for dispatch teams
+        \end{highlights}
+    \end{onecolentry}
+
+    \vspace{0.06 cm}
+    \begin{onecolentry}
+        \begin{highlights}
+            \item Wrote SQL data quality checks in PostgreSQL that caught billing errors before monthly invoicing
+            \item Built a churn analysis in Python for the account team, helping prioritize outreach to at-risk customers
+        \end{highlights}
+    \end{onecolentry}
+
+    \vspace{0.06 cm}
+
+    \section{PROJECTS}
+
+    \begin{onecolentry}
+        \begin{highlights}
+            \item \textbf{\href{https://github.com/alex-example/review-classifier}{Review Classifier}} \textbar{} Fine-tuned a transformer to sort product reviews by topic, reaching 91\% accuracy on a held-out set
+            \item \textbf{\href{https://github.com/alex-example/energy-forecast}{Energy Forecast}} \textbar{} Built a time-series model of household energy use that beat the seasonal baseline by 9\%
+        \end{highlights}
+    \end{onecolentry}
+
+\end{document}

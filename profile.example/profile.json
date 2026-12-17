@@ -1,0 +1,5 @@
+{
+  "_note": "About you, for the tailoring prompt. name = how the prompt names you. domains_worked_in = the industries you really worked in, with the employer or client in brackets; the summary line may mention only these.",
+  "name": "Alex Example",
+  "domains_worked_in": "retail (Example Retail Co.), logistics and freight (Sample Logistics Inc.)"
+}

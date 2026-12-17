@@ -1,0 +1,54 @@
+[
+  {
+    "id": "mock-0001-data-scientist",
+    "title": "Data Scientist",
+    "companyName": "Mock Widgets Inc",
+    "url": "https://example.com/jobs/1",
+    "locations": [
+      "Remote, US"
+    ],
+    "datePosted": "2026-12-16",
+    "matchScore": 88,
+    "isSupportedAts": true,
+    "description": "<p>We are hiring a Data Scientist to join our analytics team.</p><ul><li>Build machine learning models in Python and SQL</li><li>Own data pipelines in Airflow on AWS</li><li>Run A/B tests and build dashboards in Tableau</li><li>Communicate results to business stakeholders; strong problem-solving skills</li><li>Bachelor's degree in a quantitative field</li></ul><p>Benefits: health, dental, 401k. Equal opportunity employer.</p>"
+  },
+  {
+    "id": "mock-0002-ml-engineer",
+    "title": "Machine Learning Engineer",
+    "companyName": "Example Health Labs",
+    "url": "https://example.com/jobs/2",
+    "locations": [
+      "Boston, MA"
+    ],
+    "datePosted": "2026-12-15",
+    "matchScore": 81,
+    "isSupportedAts": true,
+    "description": "<p>We are hiring a Machine Learning Engineer to join our analytics team.</p><ul><li>Build machine learning models in Python and SQL</li><li>Own data pipelines in Airflow on AWS</li><li>Deploy models with Docker and monitor them in production</li><li>Communicate results to business stakeholders; strong problem-solving skills</li><li>Bachelor's degree in a quantitative field</li></ul><p>Benefits: health, dental, 401k. Equal opportunity employer.</p>"
+  },
+  {
+    "id": "mock-0003-it-support",
+    "title": "IT Support Analyst",
+    "companyName": "Mock Office Co",
+    "url": "https://example.com/jobs/3",
+    "locations": [
+      "Austin, TX"
+    ],
+    "datePosted": "2026-12-15",
+    "matchScore": 40,
+    "isSupportedAts": true,
+    "description": "<p>We are hiring a IT Support Analyst to join our analytics team.</p><ul><li>Build machine learning models in Python and SQL</li><li>Own data pipelines in Airflow on AWS</li><li>Reset passwords and manage laptops</li><li>Communicate results to business stakeholders; strong problem-solving skills</li><li>Bachelor's degree in a quantitative field</li></ul><p>Benefits: health, dental, 401k. Equal opportunity employer.</p>"
+  },
+  {
+    "id": "mock-0004-data-analyst",
+    "title": "Data Analyst",
+    "companyName": "Not Supported Corp",
+    "url": "https://example.com/jobs/4",
+    "locations": [
+      "Remote, US"
+    ],
+    "datePosted": "2026-12-14",
+    "matchScore": 70,
+    "isSupportedAts": false,
+    "description": "<p>We are hiring a Data Analyst to join our analytics team.</p><ul><li>Build machine learning models in Python and SQL</li><li>Own data pipelines in Airflow on AWS</li><li>Report on KPIs</li><li>Communicate results to business stakeholders; strong problem-solving skills</li><li>Bachelor's degree in a quantitative field</li></ul><p>Benefits: health, dental, 401k. Equal opportunity employer.</p>"
+  }
+]

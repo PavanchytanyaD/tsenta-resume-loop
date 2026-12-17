@@ -1,0 +1,11 @@
+# your data: never commit it
+config.json
+profile/
+data/
+data-mock/
+*.signup.json
+
+.venv/
+__pycache__/
+*.pyc
+.DS_Store

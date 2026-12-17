@@ -1,0 +1,11 @@
+{
+  "_note": "Optional. Tsenta fills the application FORM boxes from your Tsenta résumé profile (not from the PDF). Anything here is merged on top of that profile when applying (Tsenta's own account is not changed). Keep only the fields you want to correct; delete the rest. See data/tsenta_profile.json (after `run.py profile --refresh`) for every field Tsenta uses.",
+  "workAuthorization": {
+    "isAuthorizedToWork": true,
+    "needsSponsorship": false
+  },
+  "workPreferences": {
+    "canRelocate": true,
+    "canStartImmediately": true
+  }
+}

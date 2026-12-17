@@ -1,0 +1,84 @@
+{
+  "_note": "Your settings. setup.sh copies this file to config.json (git-ignored); edit config.json, or run `run.py init`. Paths are relative to the repo folder. The loop re-reads this file, so edits apply without a restart (except the number of workers).",
+  "api": "https://api.autojobs.me",
+  "agent_name": "tsenta-resume-loop",
+  "profile_dir": "profile",
+
+  "groups": {
+    "_note": "One group per base résumé. titles = one Tsenta title search EACH (never join them with |: joined searches drift into unrelated jobs). A job is tailored from the résumé of the group whose search found it. One group is fine; add a group B with a second résumé (e.g. a data-engineering version) if you have one, and Claude may borrow lines from it.",
+    "A": {
+      "label": "Data Science / ML",
+      "resume": "profile/resume.tex",
+      "titles": [
+        "Data Scientist",
+        "Machine Learning Engineer",
+        "Data Analyst"
+      ]
+    }
+  },
+
+  "target_roles": "data science, machine learning, AI, data engineering or analytics roles",
+  "_target_roles_note": "One line: the roles that are for you. The AI skips a job that is not one of them (status 'skipped'), even if its title matched.",
+
+  "filters": {
+    "_note": "Sent to Tsenta's get-job-recommendations as-is. locations: \"country:US\", \"state:CA\", \"city:Austin\". jobTypes: INTERNSHIP, ENTRY_LEVEL, MID_LEVEL, EXPERIENCED. needsSponsorship: true if you need a visa sponsor. Optional: workplaceTypes [REMOTE, HYBRID, ONSITE], employmentTypes [FULL_TIME, PART_TIME, CONTRACT], minSalary, maxYearsExperience, includeDegrees [BACHELORS, MASTERS, DOCTORATE], h1bSponsor.",
+    "locations": ["country:US"],
+    "jobTypes": ["ENTRY_LEVEL", "MID_LEVEL"],
+    "needsSponsorship": false
+  },
+
+  "date_windows": ["24h", "7d", "14d", "30d"],
+  "_date_windows_note": "Newest first. A search looks further back only when fewer than `batch` jobs are waiting.",
+  "max_pages_per_search": 5,
+
+  "skip_titles": [
+    "\\bIT\\b",
+    "Help ?Desk",
+    "Technical Support"
+  ],
+  "_skip_titles_note": "Regexes on the job title. A match is saved as 'skipped' and never tailored. \\bIT\\b (all capitals) is case-sensitive; the rest ignore case.",
+
+  "hold_companies": [],
+  "_hold_companies_note": "Companies you want to apply to yourself, e.g. [\"google\", \"stripe\"]. A job whose company name contains one of these words is saved as 'held' and never tailored or applied.",
+
+  "batch": 5,
+  "parallel": 2,
+  "_parallel_note": "parallel = how many jobs are tailored at once (each is one Claude call at a time). Keep it low on a Pro plan.",
+
+  "tailor_rules": "prompts/resume_tailor_prompt.txt",
+  "experience_notes": "profile/experience-notes.md",
+  "project_bank": "profile/project-bank.md",
+  "tailor_rounds": 3,
+  "_tailor_rounds_note": "Round 1 = one Claude call returning find/replace edits; Python applies, compiles, checks 1 page and keyword coverage; problems go back for at most 2 more short rounds.",
+  "hold_on_missed_keywords": true,
+  "_hold_note": "true: a résumé that still misses a technical keyword after all rounds is 'held' for you instead of 'tailored'.",
+  "bullet_line_chars": 118,
+  "skills_line_chars": 93,
+  "_line_chars_note": "Printed characters per full line in the example template (letter paper, 10pt). Measure on your own résumé if you change the template.",
+
+  "tectonic": "tectonic",
+  "pdftotext": "pdftotext",
+
+  "claude": {
+    "_note": "The tailoring agent runs Claude Code (`claude -p`) on YOUR Claude subscription. model: an alias (sonnet, opus) or a full model id. API keys in your environment are ignored unless use_api_key_if_set is true.",
+    "bin": "claude",
+    "model": "sonnet",
+    "timeout_minutes": 15,
+    "use_api_key_if_set": false
+  },
+
+  "loop": {
+    "_note": "run.py loop: searcher every search_every_minutes; `workers` independent workers; outcome check every status_every_minutes.",
+    "workers": 2,
+    "search_every_minutes": 60,
+    "status_every_minutes": 15,
+    "idle_sleep_seconds": 30,
+    "credits_retry_minutes": 60
+  },
+
+  "apply": {
+    "_note": "submit=false: nothing is ever sent to Tsenta (start here). review=true: a job must be approved by you (run.py approve <id>) before it is applied. Tsenta may also ask you to approve each application on its site.",
+    "submit": false,
+    "review": true
+  }
+}

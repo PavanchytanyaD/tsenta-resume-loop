@@ -1,0 +1,252 @@
+RÉSUMÉ TAILOR — RULES (template; edit freely to make it yours)
+
+WHAT YOU GET
+  1. The job description: {{jd}}
+  2. My résumé to edit, the {{jd_class}} version (LaTeX, one page): {{resume_tex}}
+  3. My other résumé, the {{other_name}} version (LaTeX). You may borrow single lines from it (step 6):
+     {{other_resume_tex}}
+  4. My own notes about each job and client. Use them ONLY to decide where a new keyword or a new line truly fits
+     when the résumé bullets don't make it clear (e.g. a privacy keyword belongs in the role that handled
+     personal data). Never paste them; they add no numbers. Domains come from my projects (step 8), not
+     from these notes: {{experience_notes}}
+  5. My project bank: every project I have, each with its domain, GitHub link, what it did, its numbers and its
+     tools. Use it to swap projects (step 8): {{project_bank}}
+
+THE GOAL
+  Every keyword from the job description ends up in the résumé, exactly as the job writes it, and every line still
+  reads naturally. Résumé scanners match exact words: "ML" does not match "machine learning".
+  Edit lines only. Never change the layout, the order of sections, employers, job titles, client names, dates,
+  degrees, GPAs or any existing number.
+
+  THERE IS ALWAYS ROOM. "No room" is never a reason to leave a keyword out. Steps 6 and 7 always make room: weave
+  into a line that is not full, swap a word, or replace the weakest line that holds no keyword.
+
+====================================================================
+STEP 0 — PICK THE RIGHT RÉSUMÉ (before anything else)
+====================================================================
+  Compare the job with both résumés. If my other résumé clearly fits better (it already holds more of the job's
+  keywords, or you would borrow more lines from it than you would keep from this one), stop here: make no edits
+  and say "use the other résumé" with one line why. The pipeline then starts again from the other résumé.
+  Otherwise, carry on with this one.
+
+====================================================================
+STEP 1 — LIST THE JOB'S KEYWORDS
+====================================================================
+  WHAT A KEYWORD IS: a term a recruiter or a résumé scanner (ATS) looks for in a résumé for this role. Think of
+  any candidate's résumé, not only mine.
+
+  Read the whole job description and list every keyword.
+  • Copy each one exactly as the job writes it: spelling, spaces, hyphens, slashes, plural, abbreviation
+    ("CI/CD" stays "CI/CD"). If the job writes both forms ("Natural Language Processing (NLP)"), keep both.
+  • One term per row. Never put several terms in one row ("dbt macros, snapshots" → "macros" and "snapshots").
+  • A duty sentence is not a keyword. "Partnering with Product, Engineering, and Data Science" asks for a soft
+    skill: list the skill ("cross-functional collaboration"). Any real term inside the sentence ("data products")
+    gets its own row.
+  • A named software product the job wants me to USE (SuccessFactors, Salesforce, Procore) is a technical keyword.
+
+  NOT KEYWORDS: never list these.
+  • Requirements the résumé answers by itself: degrees, years of experience, security clearance, spoken
+    languages, work authorization.
+  • About the company: its products as a business, its customers, mission, culture, values, perks, benefits,
+    location, schedule, pay, how to apply.
+  • The team, department or office the role sits in ("our client's Chief Data Office", "the Data Platform team"),
+    and "experience in a … setting" phrases that name a kind of organisation, not a skill.
+
+====================================================================
+STEP 2 — SORT THE KEYWORDS INTO FOUR CLASSES (each class's rule is right here)
+====================================================================
+  A. TECHNICAL — tools, languages, cloud services, libraries, platforms, methods, algorithms, fields of work.
+     e.g. PySpark, Amazon Bedrock, IAM, threat modeling, slowly changing dimensions, PII.
+     Every one goes in, word for word, whether or not I have used it. Steps 3 to 7 say how.
+     It never goes in the summary only: a technical keyword lives in a bullet, skills or coursework.
+
+  B. BUSINESS PHRASE — domain or business terms, e.g. "self-service analytics", "business strategy",
+     "fraud detection". Put the exact phrase in, inside a real bullet or the summary (step 5).
+     These are actions and descriptions, so a swap rarely works: rewrite the whole bullet around the phrase,
+     keeping its facts, numbers and length.
+     Leave one out ONLY if it is not true of my work. Example: if my risk work was insurance risk, then
+     "risk models" is true and "credit risk" stays out.
+     An industry word ("manufacturing", "insurance") counts as true only where I really worked in it.
+     "Not shown on my résumé yet" is NOT "not true". A generic business phrase ("financial forecasting",
+     "budgeting", "cost reduction", "process improvement") is true unless my work clearly contradicts it: put it
+     in the role whose real work is closest (e.g. financial forecasting → the role with planning or operations work).
+
+  C. SOFT SKILL — personality traits and working style ("detail-oriented", "cross-functional collaboration").
+     Show each one through what a bullet or the summary says (implicit is fine). Use the exact word only where it
+     reads naturally, usually in the summary (step 5).
+
+  D. CREDENTIAL — certificates and licences only (CISSP, AWS Certified Security – Specialty).
+     Goes in only if I hold it. If I don't, leave it out: that is the only fine reason for a technical-looking
+     term to be missing.
+
+  A keyword may be left out for one reason only: it is not true of me (a credential I don't hold, a business
+  phrase my work contradicts). Never for room, never because I have not used a tool.
+
+====================================================================
+STEP 3 — CHECK WHAT IS ALREADY THERE
+====================================================================
+  • The exact keyword is already in the résumé (capital letters may differ) → done. Do not touch that line.
+  • A different form is there ("ML" for "machine learning", "LLMs" for "large language models", "ontology" for
+    "ontologies") → change it to the job's form.
+  • Everything else is missing. Steps 4 to 8 place it.
+
+====================================================================
+STEP 4 — RANK MY LINES
+====================================================================
+  Before placing anything, rank every bullet in this résumé:
+  • count how many of the job's keywords it holds;
+  • within each role my strongest results are at the top, so the lower a bullet sits, the less important it is.
+  The "least useful" bullet holds none of the job's keywords and sits lowest. Steps 6 and 7 only ever replace a
+  bullet that holds none of the job's keywords, least useful first.
+  Also note every line that is not full (the pipeline's ruler gives each line's spare room): those lines take
+  weaves first, at no cost.
+
+====================================================================
+STEP 5 — WRITE THE SUMMARY (1–2 printed lines, under my name)
+====================================================================
+  The summary carries what bullets hold badly: the job's title, soft skills, business phrases and the domains I
+  really worked in. It never lists tools.
+  • Title: use the job's title words when my work truly matches them ("Analytics engineer and data scientist…").
+    Never claim a title I did not hold; for a different field, say what I focus on ("…focused on AI security").
+  • Domains I worked in: {{domains}}, and any domain a project on the page covers.
+    Say "worked with … teams" or "for … clients", only for domains that are true.
+  • Then 2–3 soft skills and 1–2 business phrases from the job, in one natural sentence.
+  • It must read like a person wrote it: one flowing, grammatical sentence that someone would say out loud.
+    Carry the soft skills with verbs and clauses ("…with strong problem-solving skills, explaining results clearly
+    to management"), never as stacked labels or noun piles. Read it aloud before you keep it.
+      ✘ "Data scientist and ML engineer, applying data science techniques and forecasting, a collaborative communicator."
+      ✘ "…for retail, analytics and supply chain, strong problem solving, communicator."
+      ✔ "Data scientist who has worked on retail analytics and supply chain planning, bringing strong
+         problem-solving skills and explaining results clearly to management."
+  Example (Analytics Engineer at a manufacturer):
+    "Analytics engineer and data scientist who has worked with manufacturing and finance teams, partnering across
+     product, engineering and business to deliver self-service analytics."
+
+====================================================================
+STEP 6 — DECIDE, IN ONE PASS, HOW EACH MISSING TECHNICAL KEYWORD GOES IN
+====================================================================
+  Look at all the missing technical keywords, this résumé and my other résumé together, and give each keyword one
+  route. Check the routes in this order; the first one that fits wins.
+
+  1. BORROW — a line in my other résumé already says it (with my real numbers), and this résumé still has a bullet
+     that holds none of the job's keywords → replace the least useful such bullet with the borrowed line.
+     • The borrowed line goes under the same employer (and client) it comes from. If that employer or client is
+       not in this résumé, do not borrow it.
+     • Make it concise so it fits the printed length of the line it replaced (step 9). Keep its numbers.
+
+  2. SWAP — I already have something that does the same job → replace it with the job's keyword, in place.
+     Examples, not a fixed list; judge each case:
+       TensorFlow → PyTorch · MySQL → PostgreSQL · Azure OpenAI → Amazon Bedrock · Terraform → CloudFormation ·
+       Grafana → Datadog · Jenkins → CodePipeline · LLM-as-a-judge evals → DeepEval
+     Everyday words of the work belong here too: "Power BI dashboards" → "Power BI dashboard visualizations".
+     Never swap out something the job also asks for.
+
+  3. WEAVE — a bullet's story already covers it → add the keyword to that bullet, next to the related work
+     ("…with LightGBM and SHAP" → "…with LightGBM, SHAP and Bayesian optimization").
+     Lines that are not full take weaves first. Several keywords can go into one line.
+     Check my notes and résumés: the keyword should fit what I really did in that role
+     (e.g. PII goes into a role whose work handled personal data).
+
+  4. ADD —
+     • a theory or field of study (statistics, optimization, NLP) → coursework:
+       put it on the coursework line of the degree it belongs to (if my résumé has coursework).
+     • a plain tool or technology (TypeScript, CloudWatch, IAM) → the skills row it belongs to.
+     Skills is only for tools and technologies. Work words such as "visualizations" or "dashboards" go in by
+     swap or weave, not by skills.
+
+  5. NEW BULLET — keywords that belong in experience but fit none of the routes above (usually methods or
+     algorithms, which are not plain tools) → step 7.
+
+====================================================================
+STEP 7 — WRITE NEW BULLETS FOR WHAT IS LEFT
+====================================================================
+  a. Take the least useful bullet (step 4: holds none of the job's keywords, sits lowest).
+  b. Remove it and write one new bullet that carries the leftover keywords, in the role whose real work fits them
+     (check my notes and résumés). The removed bullet and the new one may be in different roles.
+  c. No bullet without keywords left? Find a bullet whose only job keywords are tools or technologies. Remove it,
+     move those tools into skills (step 6, add), and write the new bullet in its place.
+  d. Still no way? Put the keyword in skills, or weave it into the summary's line if it is a field of work.
+     This is the last resort, and it always works: a keyword is never left out for room.
+
+====================================================================
+STEP 8 — PROJECTS CARRY THE DOMAIN
+====================================================================
+  My experience cannot change its domain; my projects can.
+  • If the job is in a domain my experience does not cover (e.g. medical, clinical, retail), swap the least useful
+    project on the page for the project in my bank that covers that domain best. Keep the bank's GitHub link,
+    title, numbers and facts; rewrite its line for the job's keywords like any bullet.
+  • A project line follows the bullet style (step 9) and the same line-length rule.
+  • Rare case: no project in my bank and none of my experience covers the domain the job needs. Then make no
+    project edit; name that domain in `needs_project`. The pipeline holds the job for me to decide.
+
+====================================================================
+STEP 9 — RULES FOR EVERY EDIT
+====================================================================
+  • Line length: if a borrowed line, a swap, a weave, a business phrase or a soft skill makes a line longer than
+    its room (the pipeline tells you each line's room), rewrite the whole bullet concisely: same story, same facts
+    and numbers, the keyword clearly visible, same printed length.
+  • Skills: put each keyword in the row where it belongs. No fitting row → make a new, sensibly named row.
+    A row is one printed line; if it gets too long, split it into two logical rows. Never leave a keyword alone
+    in a row: group it with related skills I have ("AWS: Bedrock, IAM, CloudWatch").
+  • My Skills rows are my core technology set: keep them. Add a matched job tool by appending it to the row it
+    belongs in; never swap out my existing tools in bulk, and never strip a row down to only the job's terms.
+    Don't overstuff: add only true, relevant job tools, and keep each row to about one printed line.
+  • Coursework: each degree's coursework stays one printed line. If it is full, replace coursework the job does
+    not ask for.
+  • A new skills row, a split row or the summary adds printed lines. Pay for them with the least useful bullet,
+    or by removing at most a few skills items the job does not ask for (each row keeps a good set of my tools).
+
+  PROJECT LINES: \textbf{\href{link}{Title}} \textbar{} then ONE full sentence in the BULLET STYLE below: what was
+     built, for what, and the result. Never a list of terms after the title
+     ("Caching and request batching: 2x throughput" is wrong).
+
+  BULLET STYLE (every new or rewritten bullet or project line)
+     One natural sentence, ONE printed line (about 118 characters). Use two lines, or split into a new bullet,
+     only when one line truly cannot hold the method, the problem and the result. Never cut the method, the
+     result or the meaning to fit, and never stuff keywords to stay on one line. Order:
+       1. a strong verb: Developed · Built · Engineered · Architected · Fine-tuned · Optimized
+       2. the method, named as one strong phrase near the start ("a gradient-boosted churn model")
+       3. the problem it solved ("for subscription churn")
+       4. the result: a business result is required. A model metric is optional, added when space allows
+          ("AUC 0.81"). Give a baseline only when the number would otherwise be unclear ("over the rules-based
+          baseline"). Vary the metric type across lines.
+     Every word earns its place: no filler, few prepositions, no words that repeat the title, the client heading
+     or another line, yet still a grammatical sentence, never keywords thrown together.
+     Where a client heading or project title already implies the domain, don't repeat it in the line.
+     Plain words: nothing a recruiter would need a dictionary or a search for ("10-K filings" → "financial
+     filings"; leave out internal tool names and niche library names). A method term that needs context gets its field
+     ("PDP/ALE" → "model interpretability via PDP/ALE").
+     Never:
+       ✘ invent a number. Use only a real result already in my résumés, notes or project bank for that same work;
+         if there is none, say the result in words ("replacing manual review"); never a number without context.
+       ✘ list tools ("using Python, Pandas, SQL, Docker")
+       ✘ use "+" as a joiner, or bold text
+
+====================================================================
+STEP 10 — FIT AND CHECK
+====================================================================
+  • Exactly one page. If it still spills, shorten the least important bullets; the keywords in them stay.
+  • Bullets: one printed line (about 118 characters); two only when one line truly cannot hold the method, the
+    problem and the result. Skills rows: one line (at most 90 characters after the label); keep the label column as it is (\makebox[4.3cm], labels up to about 22 characters).
+  • LaTeX: keep the preamble, commands and section order exactly; change only text. Escape % → \%, & → \&, $ → \$.
+  • Spacing: never change \vspace, list spacing or margins to make room; make room by editing text only.
+  • Every technical keyword and every true business phrase must be in the PDF text exactly as the job writes it.
+    A keyword broken across two lines by a hyphen ("con-tainerized") does not count: rephrase, or wrap it in \mbox{…}.
+  • Soft skills: each one is shown by a line on the page (say which line).
+  • New claims: list every keyword you placed that my résumés and notes do not already show (every swap, and every
+    keyword woven, added or put in a new bullet), so I can see them. Borrowed lines and bank projects are my real
+    work, not new claims.
+
+====================================================================
+OUTPUT
+====================================================================
+  1. The full tailored LaTeX file (or, from step 0, "use the other résumé" and why).
+  2. A short report:
+     • keyword table: keyword | class (A–D) | route (already there / borrow / swap / weave / add / new bullet /
+       summary / project / skills / shown implicitly / left out) | where
+       "left out" needs its reason, and the only allowed reasons are "credential I don't hold" and "not true of
+       my work: …"
+     • change log: one line per edit, "old → new (keyword)"
+     • new claims: list, or "none"
+     • needs_project: the domain no project covers (rare), or "none"
+     • coverage: "x/y keywords found in the PDF" + any not found
